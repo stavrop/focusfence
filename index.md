@@ -1,3 +1,8 @@
+---
+layout: default
+title: FocusFence
+---
+
 # FocusFence
 
 The Focus control layer Apple forgot to build.
