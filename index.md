@@ -1,0 +1,20 @@
+# FocusFence
+
+The Focus control layer Apple forgot to build.
+
+FocusFence links Apple Focus modes to app blocking, screen time limits, and Shortcuts automation. When a Focus activates, your rules kick in automatically.
+
+## Support
+
+For bug reports, feature requests, or questions, please open an issue:
+
+[Open an Issue](https://github.com/stavrop/focusfence/issues)
+
+## Links
+
+- [Privacy Policy](privacy)
+- [App Store](#) *(coming soon)*
+
+---
+
+*Made by [Georgios Stavropoulos](https://github.com/stavrop)*
