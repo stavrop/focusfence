@@ -17,8 +17,8 @@ For bug reports, feature requests, or questions, please open an issue:
 
 ## Links
 
+- [Download on the App Store](https://apps.apple.com/app/id6762261090)
 - [Privacy Policy](privacy)
-- [App Store](#) *(coming soon)*
 
 ---
 
