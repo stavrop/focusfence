@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FocusFence &mdash; TikTok authorisation</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         margin: 0; padding: 3rem 1.25rem; display: flex; justify-content: center; }
+  main { max-width: 34rem; }
+  h1 { font-size: 1.35rem; margin: 0 0 .75rem; }
+  p { margin: 0 0 1rem; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9rem; }
+  pre { padding: .75rem 1rem; border-radius: 8px; overflow-x: auto;
+        background: rgba(127,127,127,.14); }
+  .muted { opacity: .65; font-size: .9rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>TikTok authorisation</h1>
+  <p id="msg">Passing the authorisation code back to the helper running on your Mac&hellip;</p>
+
+  <div id="manual" hidden>
+    <p>The helper did not pick this up automatically. Paste this into the terminal where
+       <code>tiktok_auth.py</code> is waiting:</p>
+    <pre id="payload"></pre>
+  </div>
+
+  <p class="muted">This page is part of
+     <a href="https://stavrop.github.io/focusfence/">FocusFence</a>. It only forwards the
+     authorisation code to <code>127.0.0.1</code> on this machine &mdash; nothing is stored
+     or sent anywhere else.</p>
+</main>
+
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var msg = document.getElementById('msg');
+
+  if (params.get('error')) {
+    msg.textContent = 'TikTok returned an error: ' + params.get('error') +
+                      (params.get('error_description') ? ' — ' + params.get('error_description') : '');
+    return;
+  }
+  if (!params.get('code')) {
+    msg.textContent = 'No authorisation code in this URL. Start the flow again from tiktok_auth.py.';
+    return;
+  }
+
+  // The local helper picks a port and encodes it as the suffix of `state`:
+  //   state = "<random>.<port>"   e.g. "8f2c...c1.8723"
+  var state = params.get('state') || '';
+  var port = '8723';
+  var dot = state.lastIndexOf('.');
+  if (dot > -1 && /^[0-9]{2,5}$/.test(state.slice(dot + 1))) port = state.slice(dot + 1);
+
+  document.getElementById('payload').textContent = window.location.search;
+
+  var target = 'http://127.0.0.1:' + port + '/callback/' + window.location.search;
+  setTimeout(function () { window.location.replace(target); }, 200);
+  setTimeout(function () {
+    msg.textContent = 'Still here?';
+    document.getElementById('manual').hidden = false;
+  }, 3500);
+})();
+</script>
+</body>
+</html>
