@@ -19,6 +19,7 @@ For bug reports, feature requests, or questions, please open an issue:
 
 - [Download on the App Store](https://apps.apple.com/app/id6762261090)
 - [Privacy Policy](privacy)
+- [Terms of Service](terms)
 
 ---
 
